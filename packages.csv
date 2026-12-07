@@ -1,0 +1,28 @@
+id,name,standard_bcv,standard_crypto,reseller_bcv,reseller_crypto
+S01,Netflix Original,4.99,3.69,3.40,3.10
+S02,Netflix Hogar,6.69,4.69,,
+S03,Disney+ Standard,1.99,1.50,1.40,1.00
+S04,Disney+ Premium,3.50,2.50,2.20,1.50
+S05,HBO Max,1.99,1.30,1.10,0.80
+S06,Amazon Prime,2.50,1.80,1.40,1.10
+S07,Paramount+,2.00,1.50,1.30,1.00
+S08,Paramount Mundial,,,5.51,4.00
+S09,Crunchyroll,1.99,1.30,1.10,0.80
+S10,VIX,2.20,1.30,1.20,1.00
+S11,Apple TV+,4.50,2.50,,
+S12,Spotify (Correo Nuestro),3.80,2.99,,
+S13,Spotify (Correo Personal),4.90,3.99,,
+S14,Canva Pro,2.40,1.70,,
+S15,Viki Rakuten,2.99,2.50,,
+S16,Universal+,2.99,2.00,,
+S17,YouTube Premium 1 Mes,5.99,3.50,,
+S18,CapCut Pro (1 Dispositivo),4.58,3.50,,
+S19,Gemini Pro AI,4.99,4.00,,
+S20,ChatGPT Plus (1 Dispositivo),5.50,4.50,,
+S21,FlujoTV (1 Pantalla),3.80,2.99,,
+S22,FlujoTV (2 Pantallas),7.10,5.99,,
+S23,FlujoTV (3 Pantallas),10.57,8.99,,
+S24,JellyFin,3.87,,,
+S25,Telelatino (1 Pantalla),4.84,,,
+S26,Telelatino (2 Pantallas),9.69,,,
+S27,Telelatino (3 Pantallas),14.53,,,
