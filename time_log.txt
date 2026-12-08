@@ -1,2 +1,8 @@
 Date       | Time        | Hours | Task
-2026-12-07 | 14:05-14:35 | 0.5   | Setup project files, packages.csv, and load_packages()
+2026-12-07 | 14:05-14:35 | 0.50  | Setup project files, packages.csv, and load_packages()
+2026-12-07 | 14:35-16:35 | 2.00  | Implement pricing engine (parse_price, calculate_subtotal, calculate_combo_discount, convert_currency) and first 5 pytest unit tests
+2026-12-07 | 20:30-22:00 | 1.50  | Review CSE 110/111 course scope and W06 GUI materials, remove regex, implement normalize_phone, advance_payment_month, is_date_token, and parse_client_cell
+2026-12-07 | 22:00-22:41 | 0.68  | Write and pass 4 new pytest tests (9 passed total) and build initial main_app.py Tkinter GUI
+2026-12-07 | 22:41-23:34 | 0.88  | Debug and test initial GUI, redesign main_app.py into a 3x9 button-based POS interface with price tier buttons, and plan message generator & CSV updates
+
+Total Hours: 5.56
