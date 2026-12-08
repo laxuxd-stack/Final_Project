@@ -5,7 +5,11 @@ from quote_logic import (
     calculate_subtotal,
     calculate_combo_discount,
     convert_currency,
-)
+    normalize_phone,
+    advance_payment_month,
+    is_date_token,
+    parse_client_cell,
+    )
 
 def test_parse_price():
     """Verify that parse_price converts strings and empty cells correctly."""
@@ -84,6 +88,71 @@ def test_convert_currency():
     assert convert_currency(10.97, 50.0) == 548.50
     assert convert_currency(4.99, 52.35) == 261.23
     assert convert_currency(0.0, 50.0) == 0.0
+
+
+def test_normalize_phone():
+    """Verify that international phone numbers are cleaned and standardized."""
+    assert normalize_phone("+58 412-5551234") == "+584125551234"
+    assert normalize_phone("+1 (984) 296-5832") == "+19842965832"
+    assert normalize_phone("+34 612 345 678") == "+34612345678"
+    assert normalize_phone("   ") == ""
+    assert normalize_phone("") == ""
+
+
+def test_advance_payment_month():
+    """Verify that payment dates advance one month while keeping the original day."""
+    # Keep impossible day 31 when advancing into February and March.
+    assert advance_payment_month("31/01") == "31/02"
+    assert advance_payment_month("31/02") == "31/03"
+
+    # Wrap December to January and pad single-digit values with zeros.
+    assert advance_payment_month("15/12") == "15/01"
+    assert advance_payment_month("5/9") == "05/10"
+
+def test_is_date_token():
+    """Verify that is_date_token identifies valid DD/MM and DD/MM/YYYY strings."""
+    # Valid formats (including impossible calendar days like 31/02).
+    assert is_date_token("27/11") is True
+    assert is_date_token("31/02") is True
+    assert is_date_token("5/9/2026") is True
+
+    # Invalid formats.
+    assert is_date_token("32/01") is False
+    assert is_date_token("15/13") is False
+    assert is_date_token("N/A") is False
+    assert is_date_token("2026") is False
+
+
+def test_parse_client_cell():
+    """Verify that parse_client_cell extracts name, phone, and payment date."""
+    # Phone before date (+58 format).
+    client_1 = parse_client_cell("Cliente Sofía Guzmán +58 412-5551234 27/11")
+    assert client_1 == {
+        "name": "Cliente Sofía Guzmán",
+        "phone": "+584125551234",
+        "payment_date": "27/11",
+    }
+
+    # Date before phone with parentheses (+1 format).
+    client_2 = parse_client_cell("Alirio ramirez 24/11 +1 (984) 296-5832")
+    assert client_2 == {
+        "name": "Alirio ramirez",
+        "phone": "+19842965832",
+        "payment_date": "24/11",
+    }
+
+    # Phone with spaces and single-digit date (+34 format).
+    client_3 = parse_client_cell("Juan Perez +34 612 345 678 5/2")
+    assert client_3 == {
+        "name": "Juan Perez",
+        "phone": "+34612345678",
+        "payment_date": "05/02",
+    }
+
+    # Non-client cells and too-short numbers must return None.
+    assert parse_client_cell("Clave: 224411") is None
+    assert parse_client_cell("Disney+ Standard") is None
+    assert parse_client_cell("Test +58 123") is None
 
     
 # Call the main function that is part of pytest so that the

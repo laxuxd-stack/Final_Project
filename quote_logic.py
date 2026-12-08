@@ -125,3 +125,145 @@ def convert_currency(amount_usd, exchange_rate):
 
     # Multiply the USD amount by the exchange rate and round to 2 decimals.
     return round(amount_usd * exchange_rate, 2)
+
+def normalize_phone(phone_text):
+    """Remove non-numeric characters from a phone string and standardize it.
+    Parameters
+        phone_text: string containing a phone number in any format.
+    Return: a standardized phone string with '+' and digits (e.g. '+584125551234'), or '' if empty.
+    """
+
+    # Keep only numeric digits from the phone string.
+    digits = ""
+    for char in phone_text:
+        if char.isdigit():
+            digits += char
+
+    # Return an empty string if no digits were found.
+    if digits == "":
+        return ""
+
+
+    # Add the '+' prefix to standardize any international phone number.
+    return "+" + digits
+
+
+def advance_payment_month(date_str):
+    """Advance a DD/MM payment date by one month while keeping the same day.
+    Parameters
+        date_str: string formatted as 'DD/MM' (for example, '31/01').
+    Return: string formatted as 'DD/MM' with the next month.
+    """
+
+    # Split the date string into day and month parts.
+
+    parts = date_str.strip().split("/")
+
+    # Convert day and month strings to integers.
+    day = int(parts[0])
+    month = int(parts[1])
+
+    # Wrap December (12) around to January (1); otherwise add 1.
+
+    if month == 12:
+        next_month = 1
+
+    else:
+        next_month = month +1
+
+    # Format both day and month with two digits (DD/MM).
+    return f"{day:02d}/{next_month:02d}"
+
+
+
+def is_date_token(word):
+    """Check if a single word is formatted as a date (DD/MM or DD/MM/YYYY).
+    Parameters
+        word: a string without spaces.
+    Return: True if the word is a valid date format, otherwise False.
+    """
+
+    parts = word.split("/")
+    # Split the word by '/' and check if it has 2 or 3 parts.
+    if len(parts) < 2 or len(parts) > 3:
+        return False
+
+    # Make sure every part contains only digits.
+    for part in parts:
+        if not part.isdigit():
+            return False
+
+    # Convert day and month to integers and check valid ranges.
+
+    day = int(parts[0])
+    month = int(parts[1])
+
+    if 1 <= day <= 31 and 1 <= month <= 12:
+        return True
+    return False
+
+
+def parse_client_cell(cell_text):
+    """Extract client name, phone, and payment date from a text cell.
+    Parameters
+        cell_text: string from a spreadsheet cell.
+    Return: a dictionary with 'name', 'phone', and 'payment_date', or None
+        if the cell does not contain a valid international phone number.
+    """
+    # Remove extra spaces and skip cells without a '+' sign.
+    text = cell_text.strip()
+    if "+" not in text:
+        return None
+
+    # Split the cell into individual words and prepare storage lists.
+    words = text.split()
+    payment_date = None
+    phone_parts = []
+    name_parts = []
+    reading_phone = False
+
+    for word in words:
+        # Check if the word is a payment date.
+        if "/" in word and is_date_token(word):
+            parts = word.split("/")
+            day = int(parts[0])
+            month = int(parts[1])
+            payment_date = f"{day:02d}/{month:02d}"
+            reading_phone = False
+            continue  
+
+        # Start reading a phone number when a word starts with '+' and a digit.
+        if word.startswith("+") and len(word) > 1 and word[1].isdigit():
+            reading_phone = True
+            phone_parts.append(word)
+            continue
+
+        # Keep adding numeric chunks while reading a phone number.
+        if reading_phone:
+            cleaned_word = word.replace("-", "").replace("(", "").replace(")", "")
+            if cleaned_word.isdigit():
+                phone_parts.append(word)
+                continue
+            else:
+                reading_phone = False
+
+        # Otherwise, treat the word as part of the client's name.
+
+        name_parts.append(word) 
+
+    # Join phone parts and clean them with normalize_phone.
+    raw_phone = " ".join(phone_parts)
+    clean_phone = normalize_phone(raw_phone)
+
+    # Reject invalid phones with fewer than 8 digits (plus the '+' sign).
+
+    if len(clean_phone) < 9:
+        return None
+
+    # Return the extracted client information as a dictionary.
+
+    return {
+        "name": " ".join(name_parts),
+        "phone": clean_phone,
+        "payment_date": payment_date,
+        }
