@@ -45,6 +45,10 @@ def test_load_packages():
     assert packages["S24"]["reseller_bcv"] is None
     assert packages["S24"]["reseller_crypto"] is None
 
+    # Second call: verify missing file raises FileNotFoundError.
+    with pytest.raises(FileNotFoundError):
+        load_packages("missing_packages.csv")
+
 
 def test_calculate_subtotal():
     """Test subtotal calculation and missing tier error."""
@@ -141,11 +145,12 @@ def test_parse_client_cell():
 
 
 def test_save_quote_to_csv():
-    """Test saving a quote to a CSV file."""
+    """Test saving quotes to a CSV file."""
     test_file = "test_temp_quotes.csv"
     if os.path.exists(test_file):
         os.remove(test_file)
 
+    # First call: creates file with header and first quote.
     save_quote_to_csv(
         test_file,
         "Sofía Guzmán",
@@ -157,12 +162,25 @@ def test_save_quote_to_csv():
         "2x Netflix Original, 1x Disney+ Standard",
     )
 
+    # Second call: appends a second quote without duplicating the header.
+    save_quote_to_csv(
+        test_file,
+        "Juan Pérez",
+        "standard_crypto",
+        3.69,
+        0.00,
+        3.69,
+        184.50,
+        "1x Netflix Original",
+    )
+
     with open(test_file, mode="rt", encoding="utf-8") as csv_file:
         lines = csv_file.readlines()
 
-    assert len(lines) == 2
+    assert len(lines) == 3
     assert "date,client,tier,subtotal_usd" in lines[0]
     assert "Sofía Guzmán,standard_bcv,11.97,1.00,10.97,548.50" in lines[1]
+    assert "Juan Pérez,standard_crypto,3.69,0.00,3.69,184.50" in lines[2]
     os.remove(test_file)
 
 
