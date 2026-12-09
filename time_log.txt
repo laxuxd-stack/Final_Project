@@ -1,8 +1,11 @@
 Date       | Time        | Hours | Task
-2026-12-07 | 14:05-14:35 | 0.50  | Setup project files, packages.csv, and load_packages()
-2026-12-07 | 14:35-16:35 | 2.00  | Implement pricing engine (parse_price, calculate_subtotal, calculate_combo_discount, convert_currency) and first 5 pytest unit tests
-2026-12-07 | 20:30-22:00 | 1.50  | Review CSE 110/111 course scope and W06 GUI materials, remove regex, implement normalize_phone, advance_payment_month, is_date_token, and parse_client_cell
-2026-12-07 | 22:00-22:41 | 0.68  | Write and pass 4 new pytest tests (9 passed total) and build initial main_app.py Tkinter GUI
-2026-12-07 | 22:41-23:34 | 0.88  | Debug and test initial GUI, redesign main_app.py into a 3x9 button-based POS interface with price tier buttons, and plan message generator & CSV updates
+2026-12-05 | 14:00-15:00 | 1.00  | Plan project scope, create project folder, packages.csv, and load_packages()
+2026-12-05 | 16:30-18:00 | 1.50  | Write pricing functions (parse_price, subtotal, combo discount, currency) and first 5 pytest tests
+2026-12-06 | 15:00-16:30 | 1.50  | Review CSE 111 W06 Tkinter docs, write phone and date functions (normalize_phone, advance_payment_month, is_date_token, parse_client_cell)
+2026-12-06 | 19:30-20:30 | 1.00  | Add 4 pytest tests (9 passed) and build first Tkinter window in main_app.py
+2026-12-07 | 15:00-16:00 | 1.00  | Test Tkinter window, fix layout issues, and add save_quote_to_csv() with pytest test #10
+2026-12-07 | 20:00-21:30 | 1.50  | Add format_quote_message(), Copy Message and Save Quote buttons, and create clients_sample.csv
+2026-12-08 | 18:30-20:00 | 1.50  | Add client search and +1/-1 month date updates per row, update renewal section, and test CSV changes
+2026-12-08 | 20:30-21:20 | 0.83  | Simplify main_app.py with Listbox and Radiobutton, clean docstrings, replace private payment info, and pass 13 pytest tests
 
-Total Hours: 5.56
+Total Hours: 9.83
